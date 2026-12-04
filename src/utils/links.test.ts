@@ -4,6 +4,7 @@ import {
   BRAND_IDENTITY,
   BUSINESS_UNITS,
   OFFICIAL_LOGO_PATH,
+  PRIMARY_DOMAIN_URL,
   WHATSAPP_CONTACT,
   buildWhatsAppUrl,
   isValidDestinationUrl,
@@ -16,49 +17,36 @@ test('official logo path points to project asset', () => {
   );
 });
 
-test('brand identity strings match required institutional copy', () => {
+test('brand identity strings reflect Soluções Digitais e Marketing', () => {
   assert.equal(BRAND_IDENTITY.name, 'CS22');
   assert.equal(BRAND_IDENTITY.tagline, 'Tecnologia que move negócios.');
   assert.equal(
-    BRAND_IDENTITY.complement,
-    'Conheça nossas soluções em tecnologia, marketing e desenvolvimento digital.',
-  );
-  assert.equal(
     BRAND_IDENTITY.footerDivisions,
-    'Marketing | Desenvolvimento Digital | Tecnologia',
+    'Soluções Digitais | Marketing | Tecnologia',
   );
 });
 
-test('business units define exact titles, balanced copy, buttons, and HTTPS destinations', () => {
-  assert.equal(BUSINESS_UNITS.length, 2);
+test('single business card points to soft.cs22.com.br with exact title', () => {
+  assert.equal(BUSINESS_UNITS.length, 1);
 
-  const [marketing, desenvolvimento] = BUSINESS_UNITS;
-  assert.equal(marketing.title, 'CS22 Marketing');
-  assert.equal(marketing.ctaLabel, 'ACESSAR CS22 MARKETING');
-  assert.equal(marketing.href, 'https://marketing.cs22.com.br');
-  assert.equal(isValidDestinationUrl(marketing.href), true);
-
-  assert.equal(desenvolvimento.title, 'CS22 · Desenvolvimento Digital');
-  assert.equal(desenvolvimento.ctaLabel, 'ACESSAR DESENVOLVIMENTO');
-  assert.equal(desenvolvimento.href, 'https://soft.cs22.com.br');
-  assert.equal(isValidDestinationUrl(desenvolvimento.href), true);
-
-  // Verify concise symmetrical Link-in-Bio summary length
-  const lengthDelta = Math.abs(
-    marketing.description.length - desenvolvimento.description.length,
-  );
-  assert.equal(lengthDelta <= 25, true);
+  const [solucoes] = BUSINESS_UNITS;
+  assert.equal(solucoes.title, 'Soluções Digitais e Marketing');
+  assert.equal(solucoes.href, PRIMARY_DOMAIN_URL);
+  assert.equal(solucoes.href, 'https://soft.cs22.com.br');
+  assert.equal(isValidDestinationUrl(solucoes.href), true);
 });
 
-test('WhatsApp URL builder preserves base endpoint and encodes greeting message', () => {
+test('WhatsApp contact hides raw phone number from visible copy and builds valid URL', () => {
+  assert.equal('displayPhone' in WHATSAPP_CONTACT, false);
+  assert.equal(WHATSAPP_CONTACT.label, 'FALE COM A CS22');
+  assert.equal(WHATSAPP_CONTACT.subtitle.includes('99162'), false);
+
   const url = buildWhatsAppUrl();
   assert.equal(url.startsWith('https://wa.me/5518991621455?text='), true);
   assert.equal(isValidDestinationUrl(url), true);
 
   const parsed = new URL(url);
   assert.equal(parsed.searchParams.get('text'), WHATSAPP_CONTACT.defaultMessage);
-  assert.equal(WHATSAPP_CONTACT.displayPhone, '(18) 99162-1455');
-  assert.equal(WHATSAPP_CONTACT.label, 'FALE COM A CS22');
 });
 
 test('WhatsApp URL builder returns clean base URL when message is blank', () => {

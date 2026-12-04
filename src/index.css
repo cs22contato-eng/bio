@@ -2,24 +2,25 @@
 
 @layer base {
   :root {
-    --cs22-bg: #07080b;
-    --cs22-surface: rgba(16, 19, 26, 0.62);
+    --cs22-bg: #f4f6fa;
+    --cs22-ink: #0f172a;
+    --cs22-slate: #475569;
     --cs22-copper: #ea580c;
-    --cs22-copper-bright: #fb923c;
-    --cs22-silver: #cbd5e1;
+    --cs22-copper-deep: #c2410c;
   }
 
   html {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #07080b;
-    color: #f1f5f9;
+    background-color: #f4f6fa;
+    color: #0f172a;
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #07080b;
+    background-color: #f4f6fa;
+    color: #0f172a;
     min-height: 100dvh;
   }
 
@@ -31,35 +32,34 @@
   }
 }
 
-/* Ghost Glass Surface & Metallic Rim */
-.ghost-glass-panel {
+/* Light Architectural Glass Surface (WebGL-safe rgba layering, zero backdrop-filter stall) */
+.cs22-light-glass {
   position: relative;
   background: linear-gradient(
-    155deg,
-    rgba(26, 30, 40, 0.72) 0%,
-    rgba(13, 16, 22, 0.56) 52%,
-    rgba(19, 22, 30, 0.68) 100%
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(248, 250, 252, 0.82) 55%,
+    rgba(241, 245, 249, 0.86) 100%
   );
-  backdrop-filter: blur(22px) saturate(135%);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
   box-shadow:
-    0 20px 50px -18px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
+    0 24px 60px -18px rgba(15, 23, 42, 0.13),
+    0 8px 24px -10px rgba(234, 88, 12, 0.08),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 0 rgba(148, 163, 184, 0.18);
 }
 
-.ghost-glass-panel::before {
+.cs22-light-glass::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1px;
+  padding: 1.25px;
   background: linear-gradient(
     135deg,
-    rgba(226, 232, 240, 0.28) 0%,
-    rgba(234, 88, 12, 0.34) 42%,
-    rgba(148, 163, 184, 0.14) 75%,
-    rgba(255, 255, 255, 0.08) 100%
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(234, 88, 12, 0.34) 38%,
+    rgba(148, 163, 184, 0.32) 72%,
+    rgba(255, 255, 255, 0.85) 100%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -70,18 +70,18 @@
   transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.ghost-glass-panel:hover::before,
-.ghost-glass-panel:focus-within::before {
+.cs22-light-glass:hover::before,
+.cs22-light-glass:focus-within::before {
   background: linear-gradient(
     135deg,
-    rgba(248, 250, 252, 0.42) 0%,
-    rgba(251, 146, 60, 0.58) 45%,
-    rgba(203, 213, 225, 0.28) 80%,
-    rgba(255, 255, 255, 0.16) 100%
+    rgba(255, 255, 255, 1) 0%,
+    rgba(234, 88, 12, 0.62) 42%,
+    rgba(100, 116, 139, 0.42) 78%,
+    rgba(255, 255, 255, 0.95) 100%
   );
 }
 
-/* Specular Glass Sweep on Buttons */
+/* Specular Light Sweep on Buttons */
 .glass-cta-button {
   position: relative;
   overflow: hidden;
@@ -102,9 +102,9 @@
   background: linear-gradient(
     105deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.06) 35%,
-    rgba(255, 255, 255, 0.24) 50%,
-    rgba(255, 255, 255, 0.06) 65%,
+    rgba(255, 255, 255, 0.14) 35%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0.14) 65%,
     transparent 100%
   );
   transform: skewX(-22deg) translateX(0);
@@ -117,42 +117,10 @@
   transform: skewX(-22deg) translateX(340%);
 }
 
-/* Subtle Architectural Grid */
-.cs22-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(203, 213, 225, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(203, 213, 225, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
-}
-
-@keyframes floatSlow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(0, -14px, 0) rotate(2deg);
-  }
-}
-
-@keyframes ambientBreath {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.06);
-  }
-}
-
 @keyframes logoReveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.94);
+    transform: translate3d(0, 16px, 0) scale(0.92);
   }
   to {
     opacity: 1;
@@ -163,11 +131,23 @@
 @keyframes panelReveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes haloOrbit {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06) rotate(4deg);
+    opacity: 0.95;
   }
 }
 
@@ -176,27 +156,17 @@
 }
 
 .cs22-reveal {
-  animation: panelReveal 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: panelReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.animate-float-slow {
-  animation: floatSlow 12s ease-in-out infinite;
-}
-
-.animate-float-slow-delayed {
-  animation: floatSlow 15s ease-in-out 2.5s infinite;
-}
-
-.animate-ambient-breath {
-  animation: ambientBreath 9s ease-in-out infinite;
+.cs22-halo-orbit {
+  animation: haloOrbit 8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-slow,
-  .animate-float-slow-delayed,
-  .animate-ambient-breath,
   .cs22-logo-reveal,
-  .cs22-reveal {
+  .cs22-reveal,
+  .cs22-halo-orbit {
     animation: none !important;
   }
 

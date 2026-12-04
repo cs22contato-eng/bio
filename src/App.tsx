@@ -11,28 +11,25 @@ import { WhatsAppCTA } from './components/WhatsAppCTA';
 import { BUSINESS_UNITS } from './utils/links';
 
 export default function App() {
+  const primaryUnit = BUSINESS_UNITS[0];
+
   return (
     <div className="relative min-h-[100dvh] w-full flex flex-col justify-between">
       <AmbientBackground />
 
-      <main className="relative z-10 mx-auto w-full max-w-4xl px-3.5 sm:px-6 flex-1 flex flex-col justify-center">
+      <main className="relative z-10 mx-auto w-full max-w-xl px-4 sm:px-6 flex-1 flex flex-col justify-center">
         <BrandHeader />
 
-        {/* Primary Business Units — Equal Visual Weight */}
-        <section
-          aria-label="Unidades de negócio da CS22"
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch"
-        >
-          {BUSINESS_UNITS.map((unit, index) => (
-            <UnitCard key={unit.id} unit={unit} index={index} />
-          ))}
+        {/* Single Centered Card — Soluções Digitais e Marketing */}
+        <section aria-label="Soluções Digitais e Marketing da CS22">
+          <UnitCard unit={primaryUnit} />
         </section>
 
         {/* Direct Contact CTA */}
         <WhatsAppCTA />
       </main>
 
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto w-full max-w-xl px-4 sm:px-6">
         <BrandFooter />
       </div>
     </div>

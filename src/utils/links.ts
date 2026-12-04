@@ -1,29 +1,30 @@
 export const OFFICIAL_LOGO_PATH =
   '/assets/aistudio/WhatsApp_Image_2026-11-20_at_23.47.17_7b9a96a4.jpeg';
 
+export const PRIMARY_DOMAIN_URL = 'https://soft.cs22.com.br';
+
 export interface BusinessUnit {
-  id: 'marketing' | 'desenvolvimento';
+  id: 'solucoes';
   title: string;
   unitSubtitle: string;
   eyebrowLabel: string;
   description: string;
   ctaLabel: string;
   href: string;
-  accentTone: 'copper' | 'silver';
 }
 
 export const BRAND_IDENTITY = {
   name: 'CS22',
   tagline: 'Tecnologia que move negócios.',
   complement:
-    'Conheça nossas soluções em tecnologia, marketing e desenvolvimento digital.',
+    'Soluções integradas em desenvolvimento digital, tecnologia e marketing para acelerar empresas.',
   footerSummary: 'CS22 — Tecnologia que move negócios.',
-  footerDivisions: 'Marketing | Desenvolvimento Digital | Tecnologia',
+  footerDivisions: 'Soluções Digitais | Marketing | Tecnologia',
 } as const;
 
 export const WHATSAPP_CONTACT = {
   label: 'FALE COM A CS22',
-  displayPhone: '(18) 99162-1455',
+  subtitle: 'Atendimento direto pelo WhatsApp',
   baseUrl: 'https://wa.me/5518991621455',
   defaultMessage:
     'Olá! Acessei a página da CS22 e gostaria de conhecer melhor as soluções da empresa.',
@@ -31,26 +32,14 @@ export const WHATSAPP_CONTACT = {
 
 export const BUSINESS_UNITS: readonly BusinessUnit[] = [
   {
-    id: 'marketing',
-    title: 'CS22 Marketing',
-    unitSubtitle: 'Marketing',
-    eyebrowLabel: 'CS22 · Marketing',
+    id: 'solucoes',
+    title: 'Soluções Digitais e Marketing',
+    unitSubtitle: 'CS22 Digital',
+    eyebrowLabel: 'CS22 · Desenvolvimento & Estratégia',
     description:
-      'Marketing, fotografia automotiva e produção audiovisual para fortalecer sua presença digital e valorizar seus produtos.',
-    ctaLabel: 'ACESSAR CS22 MARKETING',
-    href: 'https://marketing.cs22.com.br',
-    accentTone: 'copper',
-  },
-  {
-    id: 'desenvolvimento',
-    title: 'CS22 · Desenvolvimento Digital',
-    unitSubtitle: 'Desenvolvimento',
-    eyebrowLabel: 'Web · Apps · Micro SaaS',
-    description:
-      'Sites profissionais, aplicativos, micro apps e Micro SaaS sob medida para automatizar processos e escalar negócios.',
-    ctaLabel: 'ACESSAR DESENVOLVIMENTO',
-    href: 'https://soft.cs22.com.br',
-    accentTone: 'silver',
+      'Sites profissionais, aplicativos, Micro SaaS, marketing estratégico e produção audiovisual para fortalecer sua marca e escalar seu negócio.',
+    ctaLabel: 'ACESSAR SOLUÇÕES CS22',
+    href: PRIMARY_DOMAIN_URL,
   },
 ] as const;
 

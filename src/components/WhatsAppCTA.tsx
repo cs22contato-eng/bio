@@ -34,32 +34,32 @@ export function WhatsAppCTA() {
   return (
     <section
       aria-label="Contato direto pelo WhatsApp"
-      style={{ animationDelay: '280ms' }}
-      className="cs22-reveal mt-5 sm:mt-6"
+      style={{ animationDelay: '240ms' }}
+      className="cs22-reveal mt-4 sm:mt-5"
     >
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
-        className="group ghost-glass-panel glass-cta-button flex min-h-[72px] w-full items-center justify-between gap-4 rounded-[22px] px-5 sm:px-7 py-4 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_20px_50px_-14px_rgba(234,88,12,0.28)] active:scale-[0.988] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07080B]"
+        className="group cs22-light-glass glass-cta-button flex min-h-[72px] w-full items-center justify-between gap-4 rounded-[22px] px-5 sm:px-7 py-4 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_24px_55px_-16px_rgba(15,23,42,0.16),0_10px_28px_-12px_rgba(234,88,12,0.18)] active:scale-[0.988] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F6FA]"
       >
         <div className="flex items-center gap-4 min-w-0">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-white/15 bg-[#0C0F14]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-transform duration-200 group-hover:scale-105">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-slate-200/90 bg-white shadow-[0_6px_16px_-4px_rgba(15,23,42,0.1)] transition-transform duration-200 group-hover:scale-105">
             <OfficialWhatsAppIcon />
           </div>
 
           <div className="min-w-0 text-left">
-            <span className="block font-display text-sm sm:text-base font-semibold tracking-wide text-white">
+            <span className="block font-display text-sm sm:text-base font-bold tracking-wide text-[#0F172A]">
               {clicked ? 'ABRINDO WHATSAPP...' : WHATSAPP_CONTACT.label}
             </span>
-            <span className="mt-0.5 block text-xs sm:text-sm font-medium text-[#CBD5E1] tabular-nums">
-              {WHATSAPP_CONTACT.displayPhone}
+            <span className="mt-0.5 block text-xs sm:text-sm font-medium text-[#475569]">
+              {WHATSAPP_CONTACT.subtitle}
             </span>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 rounded-[12px] border border-[#FB923C]/35 bg-[#EA580C]/15 px-3.5 py-2 text-xs font-semibold tracking-wide text-[#FDBA74] transition-colors duration-200 group-hover:border-[#FB923C]/65 group-hover:bg-[#EA580C]/25 group-hover:text-white">
+        <div className="flex shrink-0 items-center gap-2 rounded-[12px] border border-[#EA580C]/25 bg-[#EA580C]/[0.08] px-3.5 py-2 text-xs font-semibold tracking-wide text-[#C2410C] transition-colors duration-200 group-hover:border-[#EA580C]/50 group-hover:bg-[#EA580C] group-hover:text-white">
           <span className="hidden sm:inline whitespace-nowrap">Iniciar conversa</span>
           <ArrowUpRight
             aria-hidden="true"
