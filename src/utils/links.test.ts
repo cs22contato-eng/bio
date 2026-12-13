@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {
   BRAND_IDENTITY,
   BUSINESS_UNITS,
+  MARKETING_DOMAIN_URL,
   OFFICIAL_LOGO_PATH,
-  PRIMARY_DOMAIN_URL,
+  SOFT_DOMAIN_URL,
   WHATSAPP_CONTACT,
   buildWhatsAppUrl,
   isValidDestinationUrl,
@@ -17,23 +18,33 @@ test('official logo path points to project asset', () => {
   );
 });
 
-test('brand identity strings reflect Soluções Digitais e Marketing', () => {
+test('brand identity strings reflect Marketing and Desenvolvimento e Gestão', () => {
   assert.equal(BRAND_IDENTITY.name, 'CS22');
   assert.equal(BRAND_IDENTITY.tagline, 'Tecnologia que move negócios.');
   assert.equal(
     BRAND_IDENTITY.footerDivisions,
-    'Soluções Digitais | Marketing | Tecnologia',
+    'Marketing | Desenvolvimento e Gestão | Tecnologia',
   );
 });
 
-test('single business card points to soft.cs22.com.br with exact title', () => {
-  assert.equal(BUSINESS_UNITS.length, 1);
+test('two business cards point to marketing.cs22.com.br and soft.cs22.com.br with balanced copy', () => {
+  assert.equal(BUSINESS_UNITS.length, 2);
 
-  const [solucoes] = BUSINESS_UNITS;
-  assert.equal(solucoes.title, 'Soluções Digitais e Marketing');
-  assert.equal(solucoes.href, PRIMARY_DOMAIN_URL);
-  assert.equal(solucoes.href, 'https://soft.cs22.com.br');
-  assert.equal(isValidDestinationUrl(solucoes.href), true);
+  const [marketing, devGestao] = BUSINESS_UNITS;
+  assert.equal(marketing.title, 'CS22 Marketing');
+  assert.equal(marketing.href, MARKETING_DOMAIN_URL);
+  assert.equal(marketing.href, 'https://marketing.cs22.com.br');
+  assert.equal(isValidDestinationUrl(marketing.href), true);
+
+  assert.equal(devGestao.title, 'Desenvolvimento e Gestão');
+  assert.equal(devGestao.href, SOFT_DOMAIN_URL);
+  assert.equal(devGestao.href, 'https://soft.cs22.com.br');
+  assert.equal(isValidDestinationUrl(devGestao.href), true);
+
+  const lengthDelta = Math.abs(
+    marketing.description.length - devGestao.description.length,
+  );
+  assert.equal(lengthDelta <= 25, true);
 });
 
 test('WhatsApp contact hides raw phone number from visible copy and builds valid URL', () => {
